@@ -68,3 +68,29 @@ footer nav a:hover{color:var(--green);background:#eef7f1}
   *,*::before,*::after{transition:none!important;animation:none!important}
   .reveal{opacity:1;transform:none}
 }
+
+/* dark green wave hero */
+body{background:#03130c}
+.header{background:rgba(3,19,12,.82);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
+.header nav a:hover{color:#7dffb0;background:rgba(255,255,255,.08)}
+.logo{color:#fff}.logo svg{width:190px}
+.logo-name{font-size:30px;letter-spacing:8px;fill:#fff;font-weight:700}
+.logo-sub2{font-size:13px;letter-spacing:9px;fill:#cfe8d8}
+main{max-width:none;padding:0}
+.hero{position:relative;overflow:hidden;color:#fff;padding:clamp(90px,16vh,170px) clamp(20px,6vw,72px) clamp(90px,14vh,150px);background:radial-gradient(60% 50% at 85% 20%,rgba(0,255,140,.35),transparent 60%),radial-gradient(50% 60% at 70% 90%,rgba(0,180,90,.28),transparent 60%),linear-gradient(160deg,#020b07,#06351f 55%,#02120a)}
+.hero::after{content:"";position:absolute;inset:auto -10% -35% -10%;height:70%;background:radial-gradient(50% 100% at 50% 0,rgba(0,255,150,.45),transparent 70%);filter:blur(30px);pointer-events:none}
+.hero>*{position:relative;z-index:1;max-width:1120px;margin-left:auto;margin-right:auto}
+.hero .eyebrow{color:#7dffb0}
+.hero h1{font-weight:750}
+.hero .lead{color:#d7e8dd}
+.hero-actions{display:flex;flex-direction:column;gap:12px;margin-top:36px;max-width:560px}
+.btn{display:flex;justify-content:center;align-items:center;min-height:56px;border-radius:14px;font-weight:750}
+.btn.primary{background:#fff;color:#06351f}
+.btn.ghost{border:1px solid rgba(255,255,255,.35);color:#fff;background:rgba(255,255,255,.06)}
+.product,.about,.contact{background:#fff;padding-left:clamp(20px,6vw,72px);padding-right:clamp(20px,6vw,72px)}
+.product{padding-top:72px}
+.product>* ,.about>*,.contact>*{max-width:1120px;margin-left:auto;margin-right:auto}
+footer{background:#fff}
+.foot-logo{color:#06351f}.foot-logo .logo-name{fill:#06351f}.foot-logo .logo-sub2{fill:#5f6b63}
+.foot-logo svg{width:170px}
+@media(max-width:640px){.logo svg{width:150px}}

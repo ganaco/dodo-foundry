@@ -13,22 +13,23 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<a class="skip" href="#main">본문으로 건너뛰기</a>
+<a class="skip" href="#main" data-i18n="skip">본문으로 건너뛰기</a>
 <header class="header" id="header">
   <a class="logo" href="#top" aria-label="DODO Foundry 홈">
     <svg viewBox="0 0 260 64" role="img" aria-hidden="true" focusable="false"><path d="M42 32c-10-13-28-13-28 0s18 13 28 0c10-13 28-13 28 0s-18 13-28 0Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><text x="92" y="30" class="logo-name">DODO</text><text x="93" y="52" class="logo-sub2">FOUNDRY</text></svg>
   </a>
-  <nav aria-label="주요 메뉴">
-    <a href="#about">회사소개</a>
-    <a href="#contact">문의</a>
+  <div class="header-right"><nav aria-label="주요 메뉴" data-i18n-aria="navLabel">
+    <a href="#about" data-i18n="about">회사소개</a>
+    <a href="#contact" data-i18n="contact">문의</a>
   </nav>
+  <label class="lang"><span aria-hidden="true">◎</span><select id="lang" aria-label="Language"><option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option></select></label></div>
 </header>
 
 <main id="main">
   <section class="hero reveal" id="top">
     <p class="eyebrow">INFINITE POSSIBILITIES</p>
-    <h1>기술을 제품으로<br>만듭니다.</h1>
-    <p class="lead">DODO Foundry는 앱에서 게임, 플랫폼까지<br>기술을 제품으로 만드는 IT 전문기업입니다.</p>
+    <h1 data-i18n="heroTitle">기술을 제품으로<br>만듭니다.</h1>
+    <p class="lead" data-i18n="heroLead">DODO Foundry는 앱에서 게임, 플랫폼까지<br>기술을 제품으로 만드는 IT 전문기업입니다.</p>
     
   </section>
 
@@ -38,9 +39,9 @@
       <div>
         <p class="eyebrow small">VERDANT GAMBIT</p>
         <h2 id="product-title">VERDANT GAMBIT</h2>
-        <p>깊은 숲에서 펼치는 체스 대국.<br>퍼즐부터 실시간 매칭까지, 한 수의 깊이를 담았습니다.</p>
+        <p data-i18n="productDesc">깊은 숲에서 펼치는 체스 대국.<br>퍼즐부터 실시간 매칭까지, 한 수의 깊이를 담았습니다.</p>
         <a class="card-link" href="https://dodofoundry.com" aria-label="VERDANT GAMBIT 자세히 보기">
-          <span>자세히 보기</span><span class="arrow" aria-hidden="true">→</span>
+          <span data-i18n="learnMore">자세히 보기</span><span class="arrow" aria-hidden="true">→</span>
         </a>
       </div>
     </article>
@@ -48,15 +49,15 @@
 
   <section id="about" class="about reveal" aria-labelledby="about-title">
     <p class="section-label">ABOUT</p>
-    <h2 id="about-title">앱에서 게임까지,<br>기술을 제품으로.</h2>
-    <p class="body-copy">DODO Foundry는 소프트웨어를 설계하고 만드는 IT 전문기업입니다. 작은 제품에서 시작해 오래 남는 플랫폼으로 키워갑니다.</p>
+    <h2 id="about-title" data-i18n="aboutTitle">앱에서 게임까지,<br>기술을 제품으로.</h2>
+    <p class="body-copy" data-i18n="aboutBody">DODO Foundry는 소프트웨어를 설계하고 만드는 IT 전문기업입니다. 작은 제품에서 시작해 오래 남는 플랫폼으로 키워갑니다.</p>
     
   </section>
 
   <section id="contact" class="contact reveal" aria-labelledby="contact-title">
     <p class="section-label">CONTACT</p>
-    <h2 id="contact-title">문의</h2>
-    <p class="body-copy">제품과 협업에 대한 문의는 이메일로 보내주세요.</p>
+    <h2 id="contact-title" data-i18n="contact">문의</h2>
+    <p class="body-copy" data-i18n="contactBody">제품과 협업에 대한 문의는 이메일로 보내주세요.</p>
     <a class="mail" href="mailto:support@dodofoundry.com">support@dodofoundry.com <span aria-hidden="true">↗</span></a>
   </section>
 </main>
@@ -66,7 +67,7 @@
     <p class="foot-logo"><svg viewBox="0 0 260 64" role="img" aria-hidden="true" focusable="false"><path d="M42 32c-10-13-28-13-28 0s18 13 28 0c10-13 28-13 28 0s-18 13-28 0Z" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><text x="92" y="30" class="logo-name">DODO</text><text x="93" y="52" class="logo-sub2">FOUNDRY</text></svg></p>
     <p>© <span id="year">2026</span> DODO Foundry<br>All rights reserved.</p>
   </div>
-  <nav aria-label="푸터 메뉴"><a href="#about">회사소개</a><a href="#contact">문의</a></nav>
+  <nav aria-label="푸터 메뉴" data-i18n-aria="footerLabel"><a href="#about" data-i18n="about">회사소개</a><a href="#contact" data-i18n="contact">문의</a></nav>
 </footer>
 <script src="script.js" defer></script>
 </body>

@@ -25,3 +25,8 @@ footer nav{display:flex;gap:4px}footer nav a{display:inline-flex;min-height:44px
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}.reveal.on{opacity:1;transform:none}
 @media(max-width:640px){.logo svg{width:104px}footer{flex-direction:column}.card{margin-bottom:88px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}.reveal{opacity:1;transform:none}}
+.header-right{display:flex;align-items:center;gap:6px}
+.lang{display:inline-flex;align-items:center;gap:5px;min-height:44px;padding:0 8px;border-radius:999px;color:var(--muted);font-weight:600}
+.lang:hover{background:#f2f4f6}
+.lang select{border:0;background:transparent;font:inherit;color:var(--ink);cursor:pointer;min-height:44px;outline-offset:4px}
+@media(max-width:640px){.header nav a{padding:0 7px}.lang{padding:0 2px}.lang select{max-width:86px}}

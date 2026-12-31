@@ -219,13 +219,11 @@ function applyLang(lang) {
   const meta = document.querySelector('meta[name="description"]');
   if (meta) meta.setAttribute('content', t.desc);
   if (langSelect) langSelect.value = lang;
-  try { localStorage.setItem('dodo-lang', lang); } catch (e) {}
 }
-const saved = (() => { try { return localStorage.getItem('dodo-lang'); } catch (e) { return null; } })();
 const fromUrl = new URLSearchParams(location.search).get('lang');
 const browserLang = (navigator.language || 'ko').slice(0, 2);
-applyLang(fromUrl || saved || (I18N[browserLang] ? browserLang : 'ko'));
-if (langSelect) langSelect.addEventListener('change', () => applyLang(langSelect.value));
+applyLang(fromUrl || (I18N[browserLang] ? browserLang : 'ko'));
+if (langSelect) { langSelect.addEventListener('change', () => applyLang(langSelect.value)); langSelect.addEventListener('input', () => applyLang(langSelect.value)); }
 
 </script>
 </body>

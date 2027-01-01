@@ -1,0 +1,62 @@
+name: Development CI
+
+on:
+  pull_request:
+    branches: [main, dev]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: development-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Validate static files
+        run: |
+          test -s index.html
+          test -s style.css
+          node --check script.js
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import subprocess
+          import tempfile
+
+          class Scripts(HTMLParser):
+              active = False
+              scripts = []
+              def handle_starttag(self, tag, attrs):
+                  if tag == "script":
+                      a = dict(attrs)
+                      self.active = not a.get("src") and a.get("type", "") in ("", "text/javascript", "application/javascript", "module")
+                      if self.active:
+                          self.scripts.append([".mjs" if a.get("type") == "module" else ".js", ""])
+              def handle_data(self, data):
+                  if self.active:
+                      self.scripts[-1][1] += data
+              def handle_endtag(self, tag):
+                  if tag == "script":
+                      self.active = False
+
+          parser = Scripts()
+          parser.feed(Path("index.html").read_text(encoding="utf-8"))
+          parser.close()
+          assert parser.scripts, "Missing inline JavaScript"
+          with tempfile.TemporaryDirectory() as tmp:
+              for i, (suffix, code) in enumerate(parser.scripts):
+                  path = Path(tmp) / (str(i) + suffix)
+                  path.write_text(code, encoding="utf-8")
+                  subprocess.run(["node", "--check", str(path)], check=True)
+          print(f"Checked {len(parser.scripts)} inline script(s)")
+          PY
